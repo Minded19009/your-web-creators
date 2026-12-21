@@ -209,63 +209,80 @@ window.YWC_CONTENT = { "projects": [{ "id": "forma", "title": "Forma", "line": "
     if (motionEnabled && hasGSAP) gsap.fromTo($('.faq-answer', item), { y: 6, opacity: .5 }, { y: 0, opacity: 1, duration: .25, clearProps: 'transform,opacity' });
   }));
 
-  /* No backend and no simulated success. The visitor explicitly sends the
-     prepared message using their own email app, or copies it for another app. */
+  /* Direct enquiry submission: preserve package prefill and submit to the PHP handler. */
   $$('[data-brief-form]').forEach(form => {
     const service = $('[name="service"]', form);
-    const requested = query.get('service');
+    const selectedPackage = query.get('package');
+    const packageRate = query.get('rate');
+    let requested = query.get('service');
+    const isContactPage = service.id === 'contact-service';
+    // Keep existing package links working while selecting the more specific marketing service.
+    if (isContactPage && requested === 'digital-marketing' && selectedPackage) {
+      if (selectedPackage.startsWith('Marketing / Social Media / ')) requested = 'social-media';
+      else if (selectedPackage.startsWith('Marketing / 360 Combo / ')) requested = 'marketing-combo';
+    }
     if (requested && Array.from(service.options).some(option => option.value === requested)) service.value = requested;
+    const packageMessage = $('[name="message"]', form);
+    if (selectedPackage && packageMessage && !packageMessage.value && requested === service.value) {
+      const suggested = `I'm interested in the ${selectedPackage.slice(0, 180)} package${packageRate ? ` (${packageRate.slice(0, 50)})` : ''}. Please share the next steps.`;
+      packageMessage.value = suggested;
+      // Use the chosen package rate as an editable starting budget on the contact page.
+      if (isContactPage) {
+        const budget = $('[name="budget"]', form);
+        const match = /^\$(\d+)(?: per (?:month|year))?$/.exec(packageRate || '');
+        if (budget && match && budget.value === 'Let’s discuss') {
+          const amount = Number(match[1]);
+          const range = amount < 100 ? 'Under $100' : amount <= 300 ? '$100–$300' : amount <= 500 ? '$301–$500' : amount <= 1000 ? '$501–$1000' : amount <= 2500 ? '$1001–$2500' : 'Above $2500';
+          if (Array.from(budget.options).some(option => option.value === range)) budget.value = range;
+          service.addEventListener('change', () => {
+            if (service.value === requested) return;
+            if (packageMessage.value === suggested) packageMessage.value = '';
+            if (budget.value === range) budget.value = 'Let’s discuss';
+          });
+        }
+      }
+    }
     const result = $('.form-result', form);
     const status = $('.form-status', form);
-    const output = $('.brief-output', form);
-    const copyButton = $('[data-copy-brief]', form);
-    let preparedText = '';
-    form.addEventListener('submit', event => {
+    const submit = $('button[type="submit"]', form);
+    const submitLabel = $('span', submit);
+    const intent = $('[name="intent"]', form);
+    if (intent) intent.value = query.get('intent') === 'call' ? 'call' : '';
+    let sending = false;
+    form.addEventListener('submit', async event => {
       event.preventDefault();
-      if (!form.reportValidity()) return;
-      const data = new FormData(form);
-      const serviceName = service.options[service.selectedIndex].textContent;
-      const fields = [
-        `Hello Your Web Creators,`, '',
-        query.get('intent') === 'call' ? 'I would like to arrange a discovery call.' : 'I would like to discuss a project.', '',
-        `Name: ${String(data.get('name') || '').trim()}`,
-        `Email: ${String(data.get('email') || '').trim()}`,
-        `Company: ${String(data.get('company') || '').trim() || 'Not supplied'}`,
-        `Service: ${serviceName}`,
-        `Budget: ${data.get('budget')}`,
-        `Preferred call window: ${String(data.get('call_window') || '').trim() || 'Let’s agree a time'}`,
-        `Payment preference: ${query.get('plan') === 'monthly' ? 'Monthly Rental' : query.get('plan') === 'upfront' ? 'One-Time Payment' : 'Let’s discuss the options'}`,
-        '', 'Project context:', String(data.get('message') || '').trim(), '',
-        'I have read the Privacy Policy and agree to be contacted about this inquiry.'
-      ];
-      preparedText = fields.join('\n');
-      output.value = preparedText;
-      const subject = `YWC project inquiry: ${serviceName}`;
-      $('[data-email-draft]', form).href = `mailto:hello@yourwebcreators.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(preparedText)}`;
+      if (sending || !form.reportValidity()) return;
+      sending = true;
+      submit.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      const originalLabel = submitLabel.textContent;
+      submitLabel.textContent = 'Sending…';
       result.hidden = false;
-      status.textContent = 'Your brief is ready. Nothing has been sent yet. Open the email draft and send it, or copy the brief into your preferred email app.';
-      copyButton.textContent = 'Copy brief';
-      if (preparedText.length > 1800) status.textContent += ' For a longer brief, copying it is the most reliable option.';
-      result.scrollIntoView({ behavior: motionEnabled ? 'smooth' : 'auto', block: 'nearest' });
-    });
-    form.addEventListener('input', event => {
-      if (event.target !== output && preparedText) {
-        result.hidden = true;
-        preparedText = '';
-        status.textContent = '';
-      }
-    });
-    copyButton.addEventListener('click', async () => {
-      if (!preparedText) return;
+      result.dataset.state = 'pending';
+      status.textContent = 'Sending your enquiry…';
       try {
-        if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-        await navigator.clipboard.writeText(preparedText);
-        copyButton.textContent = 'Copied';
-        status.textContent = 'Brief copied. Paste it into an email to hello@yourwebcreators.com and send when you are ready.';
+        const response = await fetch(form.action, {
+          method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, credentials: 'same-origin', cache: 'no-store'
+        });
+        let payload = null;
+        if ((response.headers.get('content-type') || '').includes('application/json')) payload = await response.json();
+        if (!response.ok || payload?.ok !== true) {
+          status.textContent = typeof payload?.message === 'string' ? payload.message : 'We could not send your enquiry. Your message is still here; please try again or email hello@yourwebcreators.com directly.';
+          result.dataset.state = 'error';
+        } else {
+          status.textContent = payload.message;
+          result.dataset.state = 'success';
+          form.reset();
+          if (intent) intent.value = query.get('intent') === 'call' ? 'call' : '';
+        }
       } catch (_) {
-        output.focus();
-        output.select();
-        status.textContent = 'Your brief is selected. Copy it with Ctrl+C or Command+C, then paste it into your email app.';
+        result.dataset.state = 'error';
+        status.textContent = 'We could not confirm your enquiry was sent. Your message is still here. Please try again or email hello@yourwebcreators.com directly.';
+      } finally {
+        sending = false;
+        submit.disabled = false;
+        submitLabel.textContent = originalLabel;
+        form.removeAttribute('aria-busy');
       }
     });
   });
@@ -499,4 +516,50 @@ window.YWC_CONTENT = { "projects": [{ "id": "forma", "title": "Forma", "line": "
     if (preview) gsap?.set(preview, { autoAlpha: 0 });
   });
   window.addEventListener('pageshow', event => { if (event.persisted) { if (motionEnabled) lenis?.start(); syncContinuousMotion(); } });
+})();
+
+/* Homepage package groups: accessible, nested tabs with no new dependencies. */
+(() => {
+  const browser = document.querySelector('[data-ywc-packages]');
+  if (!browser) return;
+  const allowMotion = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    try { return localStorage.getItem('ywc-motion') !== 'paused'; } catch (_) { return true; }
+  };
+  browser.querySelectorAll('[data-ywc-tabs]').forEach(tablist => {
+    const tabs = Array.from(tablist.querySelectorAll(':scope > [role="tab"]'));
+    const panelFor = tab => document.getElementById(tab.getAttribute('aria-controls'));
+    function activate(tab, focus) {
+      if (!tabs.includes(tab)) return;
+      const previous = tabs.find(item => item.getAttribute('aria-selected') === 'true');
+      if (previous !== tab) {
+        tabs.forEach(item => {
+          const selected = item === tab;
+          item.setAttribute('aria-selected', String(selected));
+          item.tabIndex = selected ? 0 : -1;
+          const panel = panelFor(item);
+          panel.hidden = !selected;
+          panel.classList.remove('yp-enter');
+        });
+        if (allowMotion()) panelFor(tab).classList.add('yp-enter');
+      }
+      if (focus) tab.focus({preventScroll:true});
+    }
+    tablist.addEventListener('click', event => {
+      const tab = event.target.closest('[role="tab"]');
+      if (tab) activate(tab, false);
+    });
+    tablist.addEventListener('keydown', event => {
+      const index = tabs.indexOf(event.target);
+      if (index < 0) return;
+      let next;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      activate(tabs[next], true);
+    });
+  });
 })();

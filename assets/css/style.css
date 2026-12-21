@@ -605,3 +605,68 @@ small,.small{font-size:12px;line-height:1.7}
 .case-image img {
   object-position: top center;
 }
+/* Homepage package catalogue — scoped to the new homepage pricing section. */
+#home-packages .yp-browser{min-width:0}
+#home-packages .yp-main-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:var(--bg-sec);border:1px solid var(--border-pri);border-radius:5px;margin-bottom:26px}
+#home-packages .yp-main-tabs button{flex:1 1 130px;min-height:54px;position:relative;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:3px;background:transparent;color:var(--text-sec);font-size:13px;font-weight:700;padding:12px 14px;line-height:1.35;transition:background .2s,color .2s,border-color .2s}
+#home-packages .yp-main-tabs button:hover,#home-packages .yp-sub-tabs button:hover{color:var(--text-pri);border-color:var(--border-pri);background:var(--bg-pri)}
+#home-packages .yp-main-tabs button[aria-selected="true"]{background:var(--brand-pri);border-color:var(--brand-pri);color:white}
+#home-packages .yp-main-tabs button[aria-selected="true"]::before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;flex-shrink:0}
+#home-packages .yp-main-panel,#home-packages .yp-sub-panel{min-width:0}
+#home-packages .yp-sub-tabs{width:max-content;max-width:100%;display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--border-pri);background:var(--bg-sec);border-radius:5px;margin:0 auto 26px}
+#home-packages .yp-sub-tabs button{flex:1 1 auto;min-height:37px;border:1px solid transparent;border-radius:3px;background:transparent;color:var(--text-sec);font-size:12px;font-weight:700;line-height:1.3;padding:8px 20px;transition:background .2s,color .2s,border-color .2s}
+#home-packages .yp-sub-tabs button[aria-selected="true"]{background:var(--text-pri);border-color:var(--text-pri);color:var(--bg-pri)}
+#home-packages .yp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+#home-packages .yp-card{min-width:0;border:1px solid var(--border-pri);border-radius:5px;background:var(--bg-sec);color:var(--text-pri);padding:clamp(20px,2.4vw,36px);transition:background .25s,border-color .25s,color .25s;overflow-wrap:anywhere}
+#home-packages .yp-card--accent{background:var(--brand-pri);border-color:var(--brand-pri);color:#fff;--text-pri:#fff;--text-sec:#ded0e9;--border-pri:#ffffff2a;--bg-pri:#3B0764}
+#home-packages .yp-card-head{display:flex;flex-direction:column;gap:0;padding-bottom:24px;border-bottom:1px solid var(--border-pri)}
+#home-packages .yp-card h3{font-size:clamp(25px,2.5vw,38px);letter-spacing:-.045em;line-height:1.1;text-wrap:balance;min-height:1.1em;margin:0 0 10px}
+#home-packages .yp-description{color:var(--text-sec);font-size:12px;line-height:1.65;min-height:3.3em;margin:0}
+#home-packages .yp-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px;margin:23px 0 23px;color:var(--text-pri)}
+#home-packages .yp-price strong{font:500 clamp(43px,4.4vw,68px)/.98 var(--font-primary);letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#home-packages .yp-price span{font-size:11px;font-weight:600;color:var(--text-sec);white-space:nowrap}
+#home-packages .yp-cta{width:100%;gap:10px;min-height:48px;padding:12px 15px}
+#home-packages .yp-offerings{padding-top:22px}
+#home-packages .yp-included{font:700 10px/1.5 var(--font-secondary);letter-spacing:.13em;text-transform:uppercase;color:var(--text-sec);margin:0 0 7px}
+#home-packages .yp-feature-heading{font:700 12px/1.5 var(--font-secondary);letter-spacing:.03em;color:var(--text-pri);margin:18px 0 4px}
+#home-packages .yp-features{list-style:none;margin:0;padding:0}
+#home-packages .yp-features li{position:relative;display:flex;align-items:flex-start;gap:10px;min-height:41px;padding:10px 0;border-bottom:1px solid var(--border-pri);font-size:12px;line-height:1.55;color:var(--text-pri)}
+#home-packages .yp-features li:last-child{border-bottom:0}
+#home-packages .yp-features li::before{content:"";display:block;flex:0 0 8px;width:8px;height:5px;margin-top:6px;border-left:1.6px solid var(--brand-sec);border-bottom:1.6px solid var(--brand-sec);transform:rotate(-45deg)}
+[data-theme="dark"] #home-packages .yp-features li::before,#home-packages .yp-card--accent .yp-features li::before{border-color:var(--accent)}
+#home-packages .yp-scope-note{margin-top:24px;font-size:11px;line-height:1.8;color:var(--text-sec);max-width:900px}
+#home-packages .yp-enter .yp-card{animation:yp-card-enter .35s cubic-bezier(.2,.75,.25,1) both}
+#home-packages .yp-enter .yp-card:nth-child(2){animation-delay:.035s}
+#home-packages .yp-enter .yp-card:nth-child(3){animation-delay:.07s}
+@keyframes yp-card-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1050px){#home-packages .yp-cards{gap:14px}#home-packages .yp-card{padding:22px 18px}#home-packages .yp-card h3{font-size:27px}#home-packages .yp-description{min-height:4.95em}#home-packages .yp-features li{font-size:11.5px;gap:8px}}
+@media(max-width:767px){#home-packages .yp-main-tabs{gap:4px;margin-bottom:20px}#home-packages .yp-main-tabs button{flex-basis:calc(33.333% - 4px);min-height:46px;padding:10px 7px;font-size:11px}#home-packages .yp-sub-tabs{margin-bottom:20px}#home-packages .yp-sub-tabs button{padding:8px 13px;font-size:11px}#home-packages .yp-cards{grid-template-columns:1fr;gap:18px}#home-packages .yp-card{padding:26px 23px}#home-packages .yp-card h3{font-size:32px}#home-packages .yp-description{min-height:0;font-size:13px}#home-packages .yp-price strong{font-size:58px}#home-packages .yp-features li{font-size:13px;min-height:38px;padding:9px 0}}
+@media(max-width:360px){#home-packages .yp-main-tabs button{flex-basis:calc(50% - 4px)}#home-packages .yp-card{padding:22px 17px}#home-packages .yp-sub-tabs button{padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){#home-packages *,#home-packages *::before{animation:none!important;transition:none!important}}
+
+/* Equal-height homepage cards with a native, independently scrollable offerings area. */
+#home-packages .yp-card{height:640px;display:flex;flex-direction:column;min-height:0}
+#home-packages .yp-card-head{flex:0 0 auto}
+#home-packages .yp-offerings{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+#home-packages .yp-included{flex:0 0 auto}
+#home-packages .yp-feature-scroll{
+  flex:1 1 0;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;
+  scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--yp-scroll-thumb) var(--yp-scroll-track);
+  padding:0 10px 0 0;touch-action:pan-y;-webkit-overflow-scrolling:touch;
+  --yp-scroll-thumb:#4C1D95;--yp-scroll-track:#E5E7EB;
+}
+[data-theme="dark"] #home-packages .yp-feature-scroll{--yp-scroll-thumb:#00E5FF;--yp-scroll-track:#36333e}
+#home-packages .yp-card--accent .yp-feature-scroll{--yp-scroll-thumb:#00E5FF;--yp-scroll-track:#ffffff30}
+#home-packages .yp-feature-scroll::-webkit-scrollbar{width:6px}
+#home-packages .yp-feature-scroll::-webkit-scrollbar-track{background:var(--yp-scroll-track);border-radius:10px}
+#home-packages .yp-feature-scroll::-webkit-scrollbar-thumb{background:var(--yp-scroll-thumb);border-radius:10px}
+#home-packages .yp-feature-scroll:focus-visible{outline:2px solid #00a8bc;outline-offset:2px;border-radius:2px}
+@media(max-width:767px){#home-packages .yp-card{height:620px}}
+@media print{#home-packages .yp-card{height:auto}#home-packages .yp-feature-scroll{overflow:visible;flex:auto;max-height:none;padding-right:0}#home-packages .yp-offerings{flex:auto}}
+
+/* Enquiry response states; keep the existing form layout in both themes. */
+[data-brief-form] .form-result[data-state="success"]{border-color:#15803d}
+[data-brief-form] .form-result[data-state="error"]{border-color:#b91c1c}
+[data-theme="dark"] [data-brief-form] .form-result[data-state="success"]{border-color:#4ade80}
+[data-theme="dark"] [data-brief-form] .form-result[data-state="error"]{border-color:#f87171}
+[data-brief-form] button[type="submit"]:disabled{opacity:.65;cursor:wait}
