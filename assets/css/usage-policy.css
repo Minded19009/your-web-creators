@@ -1,0 +1,37 @@
+/* Usage Policy / Offerings Clarification. Page-scoped; no shared component changes. */
+.page-usage-policy .usage-hero .button{margin-top:24px}
+.page-usage-policy .usage-summary{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(24px,4vw,48px);border-top:1px solid var(--border-pri);border-bottom:1px solid var(--border-pri)}
+.page-usage-policy .usage-summary h2{font-size:clamp(28px,3vw,42px);letter-spacing:-.04em;line-height:1.13;margin:0 0 12px}
+.page-usage-policy .usage-summary p{max-width:680px;font-size:14px;line-height:1.8;color:var(--text-sec);margin:0}
+.page-usage-policy .usage-summary a{text-decoration:underline;text-underline-offset:3px}
+.page-usage-policy .usage-star{color:var(--brand-sec);font-weight:700}
+[data-theme="dark"] .page-usage-policy .usage-star{color:var(--accent)}
+.page-usage-policy .usage-quick-links{display:flex;flex-wrap:wrap;gap:9px}
+.page-usage-policy .usage-quick-links a{border:1px solid var(--border-pri);border-radius:4px;background:var(--bg-sec);color:var(--text-pri);padding:10px 13px;font-size:11px;line-height:1.4;text-decoration:none;transition:background .2s,color .2s}
+.page-usage-policy .usage-quick-links a:hover{background:var(--brand-pri);color:#fff}
+.page-usage-policy .usage-toc h2{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--text-pri);margin:0 0 5px}
+.page-usage-policy .usage-toc a{font-size:12px;line-height:1.5}
+.page-usage-policy .usage-prose section{border-bottom:1px solid var(--border-pri);padding-bottom:30px;margin-bottom:32px}
+.page-usage-policy .usage-prose section:last-child{border-bottom:none;margin-bottom:0}
+.page-usage-policy .usage-prose p{font-size:14px;line-height:1.85}
+.page-usage-policy .usage-prose section:first-child{scroll-margin-top:110px}
+.page-usage-policy .usage-prose [id]{scroll-margin-top:115px}
+.page-usage-policy .usage-billing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.page-usage-policy .usage-billing>div{background:var(--bg-sec);border:1px solid var(--border-pri);border-radius:4px;display:flex;flex-direction:column;gap:8px;min-width:0;padding:16px}
+.page-usage-policy .usage-billing strong{font-size:18px;letter-spacing:-.025em;line-height:1.3}
+.page-usage-policy .usage-billing span{font-size:12px;color:var(--text-sec);line-height:1.6}
+.page-usage-policy .usage-definitions{margin:20px 0}
+.page-usage-policy .usage-definitions>div{border-left:2px solid var(--border-pri);padding:13px 0 13px 16px}
+.page-usage-policy .usage-definitions dt{font-size:15px;font-weight:700;line-height:1.5;margin:0 0 6px}
+.page-usage-policy .usage-definitions dd{color:var(--text-sec);font-size:13px;line-height:1.8;margin:0}
+.page-usage-policy .usage-table-wrap{max-width:100%;overflow-x:auto;margin:18px 0 23px;border:1px solid var(--border-pri);border-radius:4px;background:var(--bg-sec)}
+.page-usage-policy .usage-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.55;text-align:left}
+.page-usage-policy .usage-table caption{caption-side:top;color:var(--text-sec);text-align:left;padding:11px 13px;font-size:11px;border-bottom:1px solid var(--border-pri)}
+.page-usage-policy .usage-table th,.page-usage-policy .usage-table td{padding:12px 13px;border-bottom:1px solid var(--border-pri);vertical-align:top;min-width:75px}
+.page-usage-policy .usage-table thead{background:var(--brand-pri);color:#fff}
+.page-usage-policy .usage-table thead .usage-star{color:var(--accent)}
+.page-usage-policy .usage-table tbody tr:last-child>*{border-bottom:0}
+.page-usage-policy .usage-table th{font-weight:700}
+@media(max-width:991px){.page-usage-policy .usage-toc h2{grid-column:1/-1}.page-usage-policy .usage-summary{gap:24px}}
+@media(max-width:767px){.page-usage-policy .usage-summary{grid-template-columns:1fr}.page-usage-policy .usage-billing{grid-template-columns:1fr}.page-usage-policy .usage-billing>div{padding:13px 15px}.page-usage-policy .usage-toc a{font-size:12px}.page-usage-policy .usage-prose p{font-size:13px}.page-usage-policy .usage-table{min-width:400px}.page-usage-policy .usage-table td,.page-usage-policy .usage-table th{padding:11px 10px}}
+@media print{.page-usage-policy .usage-table-wrap{overflow:visible}.page-usage-policy .usage-table{min-width:0}.page-usage-policy .usage-toc,.page-usage-policy .usage-hero .button{display:none}}
