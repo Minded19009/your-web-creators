@@ -35,6 +35,7 @@ $name = field('name', 100, true);
 $email = field('email', 150, true);
 $company = field('company', 150);
 $service = field('service', 80, true);
+if ($service === 'domain-hosting') $service = 'web-hosting';
 $budget = field('budget', 80);
 $callWindow = field('call_window', 150);
 $message = field('message', 5000, true);
@@ -43,7 +44,7 @@ if (preg_match('/[\r\n]/', $name . $email) || !filter_var($email, FILTER_VALIDAT
 $services = [
     'logo-design'=>'Logo Design', 'branding-solutions'=>'Branding', 'web-design-development'=>'Business Website', 'ecommerce-development'=>'E-Commerce Website',
     'seo'=>'SEO', 'social-media'=>'Social Media', 'marketing-combo'=>'360 Combo', 'digital-marketing'=>'Digital Marketing', 'ppc-sem'=>'PPC & Search Marketing',
-    'domain-hosting'=>'Web Hosting', 'mobile-app-development'=>'Mobile App Development', 'video-editing-animation'=>'Video Editing & Animation', 'not-sure'=>'Help deciding the right scope'
+    'web-hosting'=>'Web Hosting', 'mobile-app-development'=>'Mobile App Development', 'video-editing-animation'=>'Video Editing & Animation', 'not-sure'=>'Help deciding the right scope'
 ];
 $budgets = ['Let’s discuss','Under $100','$100–$300','$301–$500','$501–$1000','$1001–$2500','Above $2500','Under $1,500','$1,500–$5,000','$5,000–$10,000','$10,000+'];
 if (!isset($services[$service]) || !in_array($budget, $budgets, true)) respond(422, 'Please select a valid service and budget.');

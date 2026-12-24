@@ -1,0 +1,13 @@
+/* PPC page only — custom scope rather than unapproved package prices. */
+#ppc-quote .ppc-scope-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#ppc-quote .ppc-scope-card{min-width:0;background:var(--bg-sec);border:1px solid var(--border-pri);border-radius:5px;padding:clamp(22px,3vw,40px)}
+#ppc-quote .ppc-scope-card h3{font-size:clamp(23px,2.4vw,34px);line-height:1.15;letter-spacing:-.035em;margin:0 0 17px;color:var(--text-pri)}
+#ppc-quote .ppc-scope-card p{font-size:14px;line-height:1.75;margin:0;color:var(--text-sec)}
+#ppc-quote .ppc-custom-cta{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:24px;padding:clamp(25px,4vw,52px);background:var(--brand-pri);color:#fff;border-radius:5px}
+#ppc-quote .ppc-custom-cta>div{min-width:0;max-width:780px}
+#ppc-quote .ppc-custom-cta h3{font-size:clamp(27px,3.6vw,47px);line-height:1.12;letter-spacing:-.045em;margin:0 0 13px;color:#fff}
+#ppc-quote .ppc-custom-cta h3 em{color:var(--accent)}
+#ppc-quote .ppc-custom-cta p{font-size:14px;line-height:1.8;color:#eee6f7;margin:0;max-width:680px}
+#ppc-quote .ppc-custom-cta .button{flex:0 0 auto;min-width:165px}
+@media(max-width:1050px){#ppc-quote .ppc-scope-grid{gap:14px}}
+@media(max-width:767px){#ppc-quote .ppc-scope-grid{grid-template-columns:1fr}#ppc-quote .ppc-custom-cta{flex-direction:column;align-items:flex-start;gap:22px}#ppc-quote .ppc-custom-cta .button{width:100%}}

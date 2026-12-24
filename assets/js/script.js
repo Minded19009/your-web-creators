@@ -215,6 +215,7 @@ window.YWC_CONTENT = { "projects": [{ "id": "forma", "title": "Forma", "line": "
     const selectedPackage = query.get('package');
     const packageRate = query.get('rate');
     let requested = query.get('service');
+    if (requested === 'domain-hosting') requested = 'web-hosting';
     const isContactPage = service.id === 'contact-service';
     // Keep existing package links working while selecting the more specific marketing service.
     if (isContactPage && requested === 'digital-marketing' && selectedPackage) {

@@ -1,0 +1,13 @@
+/* Video Editing and Animation only — custom scope rather than unapproved package prices. */
+#video-quote .video-scope-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#video-quote .video-scope-card{min-width:0;background:var(--bg-sec);border:1px solid var(--border-pri);border-radius:5px;padding:clamp(22px,3vw,40px)}
+#video-quote .video-scope-card h3{font-size:clamp(23px,2.4vw,34px);line-height:1.15;letter-spacing:-.035em;margin:0 0 17px;color:var(--text-pri)}
+#video-quote .video-scope-card p{font-size:14px;line-height:1.75;margin:0;color:var(--text-sec)}
+#video-quote .video-custom-cta{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:24px;padding:clamp(25px,4vw,52px);background:var(--brand-pri);color:#fff;border-radius:5px}
+#video-quote .video-custom-cta>div{min-width:0;max-width:780px}
+#video-quote .video-custom-cta h3{font-size:clamp(27px,3.6vw,47px);line-height:1.12;letter-spacing:-.045em;margin:0 0 13px;color:#fff}
+#video-quote .video-custom-cta h3 em{color:var(--accent)}
+#video-quote .video-custom-cta p{font-size:14px;line-height:1.8;color:#eee6f7;margin:0;max-width:680px}
+#video-quote .video-custom-cta .button{flex:0 0 auto;min-width:165px}
+@media(max-width:1050px){#video-quote .video-scope-grid{gap:14px}}
+@media(max-width:767px){#video-quote .video-scope-grid{grid-template-columns:1fr}#video-quote .video-custom-cta{flex-direction:column;align-items:flex-start;gap:22px}#video-quote .video-custom-cta .button{width:100%}}

@@ -1,0 +1,9 @@
+/* Digital Marketing page only — uses existing home package cards and tab behavior. */
+#home-packages .dm-inline-link{color:var(--text-pri);text-decoration:underline;text-underline-offset:3px}
+#home-packages .dm-custom-cta{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:24px;padding:clamp(25px,4vw,52px);background:var(--brand-pri);color:#fff;border-radius:5px}
+#home-packages .dm-custom-cta>div{min-width:0;max-width:780px}
+#home-packages .dm-custom-cta h3{font-size:clamp(27px,3.6vw,47px);line-height:1.12;letter-spacing:-.045em;margin:0 0 13px;color:#fff}
+#home-packages .dm-custom-cta h3 em{color:var(--accent)}
+#home-packages .dm-custom-cta p{font-size:14px;line-height:1.8;color:#eee6f7;margin:0;max-width:680px}
+#home-packages .dm-custom-cta .button{flex:0 0 auto;min-width:165px}
+@media(max-width:767px){#home-packages .dm-custom-cta{flex-direction:column;align-items:flex-start;gap:22px}#home-packages .dm-custom-cta .button{width:100%}}
