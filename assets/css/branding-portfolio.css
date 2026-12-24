@@ -1,0 +1,15 @@
+/* Branding gallery — page-scoped, original aspect ratios and theme tokens. */
+#branding-portfolio .branding-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#branding-portfolio .branding-card{margin:0;min-width:0;border:1px solid var(--border-pri);border-radius:5px;overflow:hidden;background:var(--bg-sec)}
+#branding-portfolio .branding-stage{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--bg-sec)}
+#branding-portfolio .branding-stage img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .35s cubic-bezier(.2,.75,.25,1)}
+#branding-portfolio .branding-stage:focus-visible{outline:3px solid var(--brand-sec);outline-offset:-4px}
+#branding-portfolio .branding-open{position:absolute;right:12px;bottom:12px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#111c;color:#fff;font:600 19px/1 sans-serif}
+#branding-portfolio figcaption{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--border-pri)}
+#branding-portfolio figcaption strong{font-size:15px;font-weight:650;line-height:1.35;color:var(--text-pri)}
+#branding-portfolio figcaption span{font-size:11px;line-height:1.55;color:var(--text-sec)}
+@media(hover:hover) and (pointer:fine){#branding-portfolio .branding-stage:hover img{transform:scale(1.035)}}
+@media(max-width:1050px){#branding-portfolio .branding-grid{gap:16px}#branding-portfolio figcaption{padding:13px 14px}}
+@media(max-width:767px){#branding-portfolio .branding-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#branding-portfolio figcaption{padding:11px 10px}#branding-portfolio .branding-open{right:8px;bottom:8px;width:28px;height:28px;font-size:15px}#branding-portfolio figcaption strong{font-size:12px}#branding-portfolio figcaption span{font-size:10px}}
+@media(max-width:420px){#branding-portfolio .branding-grid{grid-template-columns:1fr;gap:16px}#branding-portfolio figcaption{padding:14px}#branding-portfolio figcaption strong{font-size:15px}#branding-portfolio figcaption span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#branding-portfolio .branding-stage img{transition:none!important;transform:none!important}}

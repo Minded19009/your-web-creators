@@ -1,0 +1,11 @@
+/* Logo portfolio: scoped to the Logo Design page. */
+#logo-portfolio .logo-portfolio-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+#logo-portfolio .logo-portfolio-card{margin:0;min-width:0;display:flex;flex-direction:column;border:1px solid var(--border-pri);border-radius:5px;background:var(--bg-sec);overflow:hidden}
+#logo-portfolio .logo-portfolio-stage{position:relative;display:grid;place-items:center;aspect-ratio:1.55;background:#fff;overflow:hidden;padding:0}
+#logo-portfolio .logo-portfolio-stage--dark{background:#101010}
+#logo-portfolio .logo-portfolio-stage img{position:absolute;inset:19% 11%;display:block;width:78%;height:62%;max-width:78%;max-height:62%;object-fit:contain;object-position:center;transition:transform .35s cubic-bezier(.2,.75,.25,1)}
+#logo-portfolio .logo-portfolio-card figcaption{display:flex;align-items:center;padding:13px 16px;min-height:54px;border-top:1px solid var(--border-pri);font-size:12px;line-height:1.5;font-weight:600;color:var(--text-pri)}
+@media(hover:hover) and (pointer:fine){#logo-portfolio .logo-portfolio-card:hover .logo-portfolio-stage img{transform:scale(1.045)}}
+@media(max-width:1050px){#logo-portfolio .logo-portfolio-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}}
+@media(max-width:767px){#logo-portfolio .logo-portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#logo-portfolio .logo-portfolio-card figcaption{font-size:10px;padding:10px;min-height:48px}}
+@media(prefers-reduced-motion:reduce){#logo-portfolio .logo-portfolio-stage img{transition:none!important;transform:none!important}}
