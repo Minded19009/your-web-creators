@@ -14,7 +14,7 @@ function respond(int $status, string $message): void {
     } else {
         header('Content-Type: text/html; charset=utf-8');
         $title = $status === 200 ? 'Enquiry sent' : 'Enquiry not sent';
-        echo '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . $title . '</title><link rel="stylesheet" href="./assets/css/style.css"><main class="container-fluid shell section"><h1>' . $title . '</h1><p>' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p><p><a class="button button--outline" href="./contact.html#contact-form">Back to contact</a></p></main></html>';
+        echo '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . $title . '</title><link rel="stylesheet" href="./assets/css/style.css"><main class="container-fluid shell section"><h1>' . $title . '</h1><p>' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p><p><a class="button button--outline" href="./contact#contact-form">Back to contact</a></p></main></html>';
     }
     exit;
 }
