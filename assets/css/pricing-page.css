@@ -1,0 +1,29 @@
+/* Dedicated pricing page; shared navigation, theme and package components remain untouched. */
+.page-pricing .pricing-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+.page-pricing #home-packages,.page-pricing #custom-quotes,.page-pricing #plan-details{scroll-margin-top:100px}
+.page-pricing .pricing-panel-note{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:17px 0 0}
+.page-pricing .pricing-panel-note p{font-size:12px;line-height:1.75;color:var(--text-sec);margin:0;max-width:780px}
+.page-pricing .pricing-panel-note a,.page-pricing .pricing-text-link{color:var(--text-pri);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.page-pricing .pricing-panel-note a{flex:0 0 auto}
+.page-pricing .pricing-custom-cta{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:28px;padding:clamp(26px,4vw,54px);background:var(--brand-pri);color:#fff;border-radius:5px}
+.page-pricing .pricing-custom-cta>div{max-width:780px;min-width:0}
+.page-pricing .pricing-custom-cta h3{font-size:clamp(28px,3.6vw,48px);line-height:1.12;letter-spacing:-.045em;color:#fff;margin:0 0 12px}
+.page-pricing .pricing-custom-cta h3 em{color:var(--accent)}
+.page-pricing .pricing-custom-cta p{font-size:14px;line-height:1.8;color:#eee6f7;max-width:690px;margin:0}
+.page-pricing .pricing-custom-cta .button{flex:0 0 auto;min-width:165px}
+.page-pricing .pricing-quote-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.page-pricing .pricing-quote-card{display:flex;flex-direction:column;min-width:0;padding:clamp(22px,2.75vw,38px);border:1px solid var(--border-pri);border-radius:5px;background:var(--bg-sec);color:var(--text-pri)}
+.page-pricing .pricing-quote-card h3{font-size:clamp(26px,2.5vw,36px);line-height:1.12;letter-spacing:-.04em;margin:0 0 14px}
+.page-pricing .pricing-quote-card p{font-size:14px;line-height:1.75;color:var(--text-sec);margin:0 0 24px}
+.page-pricing .pricing-quote-card .pricing-quote-label{font-weight:700;color:var(--text-pri);font-size:13px;margin:0 0 15px}
+.page-pricing .pricing-quote-actions{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.page-pricing .pricing-quote-actions .button{width:100%;justify-content:space-between}
+.page-pricing .pricing-faq-intro{color:var(--text-sec);max-width:320px;line-height:1.75;margin:18px 0}
+@media(max-width:1050px){.page-pricing .pricing-quote-grid{gap:14px}}
+@media(max-width:767px){
+ .page-pricing .pricing-hero-actions{flex-direction:column;align-items:stretch}
+ .page-pricing .pricing-panel-note,.page-pricing .pricing-custom-cta{flex-direction:column;align-items:flex-start;gap:14px}
+ .page-pricing .pricing-custom-cta .button{width:100%}
+ .page-pricing .pricing-quote-grid{grid-template-columns:1fr;gap:18px}
+ .page-pricing .pricing-quote-card{padding:25px 23px}
+}
