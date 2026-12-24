@@ -1,0 +1,24 @@
+/* Web Design & Development only: existing website imagery and theme tokens. */
+#website-portfolio .web-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px}
+#website-portfolio .web-work-card{min-width:0;margin:0;border:1px solid var(--border-pri);border-radius:5px;background:var(--bg-sec);overflow:hidden}
+#website-portfolio .web-work-card>a{display:block;height:100%;color:inherit;text-decoration:none}
+#website-portfolio .web-work-image{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-sec)}
+#website-portfolio .web-work-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:top center;transition:transform .35s cubic-bezier(.2,.75,.25,1)}
+#website-portfolio .web-work-open{display:grid;place-items:center;position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#0A0A0F}
+#website-portfolio .web-work-open .icon{width:20px;height:20px}
+#website-portfolio .web-work-card>a:focus-visible{outline:3px solid var(--brand-sec);outline-offset:-3px}
+#website-portfolio .web-work-caption{display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--border-pri);padding:18px}
+#website-portfolio .web-work-caption h3{font-size:clamp(15px,1.6vw,22px);letter-spacing:-.03em;line-height:1.3;margin:0;color:var(--text-pri)}
+#website-portfolio .web-work-caption p{font-size:11px;line-height:1.5;margin:0;color:var(--text-sec)}
+#website-portfolio .web-work-more{display:flex;justify-content:center;margin-top:32px}
+@media(hover:hover) and (pointer:fine){#website-portfolio .web-work-card>a:hover img{transform:scale(1.035)}}
+#home-packages .custom-project-cta{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:24px;padding:clamp(25px,4vw,52px);background:var(--brand-pri);color:#fff;border-radius:5px}
+#home-packages .custom-project-cta>div{min-width:0;max-width:780px}
+#home-packages .custom-project-cta h3{font-size:clamp(27px,3.6vw,47px);line-height:1.12;letter-spacing:-.045em;margin:0 0 13px;color:#fff}
+#home-packages .custom-project-cta h3 em{color:var(--accent)}
+#home-packages .custom-project-cta p{font-size:14px;line-height:1.8;color:#eee6f7;margin:0;max-width:680px}
+#home-packages .custom-project-cta .button{flex:0 0 auto;min-width:165px}
+@media(max-width:1050px){#website-portfolio .web-work-grid{gap:18px 16px}#website-portfolio .web-work-caption{padding:14px}}
+@media(max-width:767px){#website-portfolio .web-work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}#website-portfolio .web-work-caption{padding:12px}#website-portfolio .web-work-caption h3{font-size:14px}#website-portfolio .web-work-caption p{font-size:10px}#website-portfolio .web-work-open{right:8px;bottom:8px;width:30px;height:30px}#website-portfolio .web-work-open .icon{width:16px;height:16px}#home-packages .custom-project-cta{flex-direction:column;align-items:flex-start;gap:22px}#home-packages .custom-project-cta .button{width:100%}}
+@media(max-width:420px){#website-portfolio .web-work-grid{grid-template-columns:1fr}#website-portfolio .web-work-caption h3{font-size:18px}#website-portfolio .web-work-caption p{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#website-portfolio .web-work-image img{transition:none!important;transform:none!important}}
